@@ -9,8 +9,21 @@ interface UiState {
   increment: () => void
 }
 
+const getInitialTheme = (): Theme => {
+  if (typeof window === 'undefined') {
+    return 'light'
+  }
+
+  const storedTheme = window.localStorage.getItem('theme')
+  if (storedTheme === 'light' || storedTheme === 'dark') {
+    return storedTheme
+  }
+
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
 export const useUiStore = create<UiState>((set) => ({
-  theme: 'light',
+  theme: getInitialTheme(),
   counter: 0,
   toggleTheme: () =>
     set((state) => ({
